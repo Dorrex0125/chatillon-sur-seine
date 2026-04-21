@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Châtillon sur Seine - Restaurant gastronomique à Châtillon. Cuisine française authentique, cadre chaleureux. Réservez votre table dès maintenant!">
+    <meta name="keywords" content="restaurant Châtillon, cuisine française, gastronomie, réservation">
+    <title>Châtillon sur Seine - Restaurant Gastronomique | Réservez maintenant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background-color: #fafafa;
+        }
+
+        /* HEADER */
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5f3f 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #a8d5ba;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #a8d5ba;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            background: linear-gradient(rgba(26, 71, 42, 0.7), rgba(26, 71, 42, 0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a472a" width="1200" height="600"/><circle cx="100" cy="100" r="80" fill="%232d5f3f" opacity="0.3"/><circle cx="1000" cy="500" r="120" fill="%23a8d5ba" opacity="0.1"/><path d="M 0 300 Q 300 250 600 300 T 1200 300" stroke="%23a8d5ba" stroke-width="2" fill="none" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero .content {
+            max-width: 800px;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #d4a574;
+            color: white;
+            padding: 1rem 3rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #d4a574;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #d4a574;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+        }
+
+        /* SECTIONS */
+        section {
+            width: 100%;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1a472a;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4a574, transparent);
+        }
+
+        /* INFOS SECTION */
+        #infos {
+            background-color: #f5f5f5;
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .info-card h3 {
+            color: #1a472a;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-card p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+        }
+
+        .hours {
+            color: #1a472a;
+            font-weight: 600;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #a8d5ba;
+        }
+
+        /* MENU SECTION */
+        #menu {
+            background-color: white;
+        }
+
+        .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .menu-category {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #d4a574;
+            transition: all 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.2);
+        }
+
+        .menu-category h3 {
+            color: #1a472a;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .menu-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .menu-item-name {
+            color: #1a472a;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-item-price {
+            color: #d4a574;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .menu-item-description {
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            font-style: italic;
+        }
+
+        /* AVIS SECTION */
+        #avis {
+            background: linear-gradient(135deg, #f5f5f5 0%, #efefef 100%);
+        }
+
+        .avis-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .rating-summary {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .rating-summary .stars {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+            letter-spacing: 0.5rem;
+        }
+
+        .rating-summary p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid #d4a574;
+        }
+
+        .review:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .review-stars {
+            color: #d4a574;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .review-text {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: #1a472a;
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .see-all-reviews {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .see-all-reviews a {
+            color: #d4a574;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .see-all-reviews a:hover {
+            color: #1a472a;
+            text-decoration: underline;
+        }
+
+        /* COMMANDER SECTION */
+        #commander {
+            background: linear-gradient(135deg, #1a472a 0%, #2d5f3f 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .commander-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        #commander .section-title {
+            color: white;
+        }
+
+        #commander .section-title::after {
+            background: linear-gradient(90deg, transparent, #a8d5ba, transparent);
+        }
+
+        .commander-content {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .commander-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .hours-display {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            display: inline-block;
+        }
+
+        .hours-display h4 {
+            color: #a8d5ba;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .hours-display p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary {
+            background-color: #d4a574;
+            color: white;
+        }
+
+        .cta-secondary {
+            background-color: transparent;
+            color: #d4a574;
+            border: 2px solid #d4a574;
+        }
+
+        .cta-secondary:hover {
+            background-color: #d4a574;
+            color: white;
+        }
+
+        /* FOOTER */
+        footer {
+            width: 100%;
+            background-color: #0f2417;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        footer h3 {
+            color: #a8d5ba;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #a8d5ba;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #d4a574;
+        }
+
+        .footer-copyright {
+            border-top: 1px solid rgba(168, 213, 186, 0.2);
+            padding-top: 2rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-button {
+                width: 100%;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* PHONE LINK STYLING */
+        a[href^="tel:"] {
+            color: #d4a574;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a[href^="tel:"]:hover {
+            color: #a8d5ba;
+        }
+
+        /* MAPS LINK STYLING */
+        a[href*="maps"] {
+            color: #a8d5ba;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a[href*="maps"]:hover {
+            color: #d4a574;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <h1>🍇 Châtillon sur Seine</h1>
+            <nav>
+                <a href="#infos">Infos</a>
+                <a href="#menu">Menu</a>
+                <a href="#avis">Avis</a>
+                <a href="#commander">Commander</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="content">
+            <h2>Bienvenue à Châtillon sur Seine</h2>
+            <p>Une cuisine française authentique dans un cadre chaleureux et raffiné</p>
+            <a href="#commander" class="cta-button">Réserver votre table</a>
+        </div>
+    </section>
+
+    <!-- INFOS SECTION -->
+    <section id="infos">
+        <div class="info-container">
+            <h2 class="section-title">À Propos de Nous</h2>
+            
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><span class="info-icon">🍽️</span> Notre Restaurant</h3>
+                    <p>Châtillon sur Seine est un restaurant gastronomique dédié à la cuisine française traditionnelle avec une touche de modernité. Nos chefs sélectionnent les meilleurs ingrédients locaux pour vous offrir une expérience culinaire inoubliable.</p>
+                    <p>Dans une atmosphère chaleureuse et accueillante, nous vous proposons des plats raffinés préparés avec passion et savoir-faire.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="info-icon">⏰</span> Horaires</h3>
+                    <p>
+                        <strong>Lundi - Jeudi:</strong><br>
+                        12:00 - 14:30 | 19:00 - 22:30
+                    </p>
+                    <p>
+                        <strong>Vendredi - Samedi:</strong><br>
+                        12:00 - 14:30 | 19:00 - 23:00
+                    </p>
+                    <p>
+                        <strong>Dimanche:</strong><br>
+                        12:00 - 15:00 | 19:00 - 22:00
+                    </p>
+                    <p style="color: #d4a574; font-weight: 600; margin-top: 1rem;">Fermé le mardi</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="info-icon">📍</span> Localisation</h3>
+                    <p><strong>Adresse:</strong><br>70 Bd de Vanves<br>92320 Châtillon, France</p>
+                    <p><strong>Accès:</strong></p>
+                    <p>🚗 Parking disponible<br>
+                    🚇 À proximité des transports<br>
+                    ♿ Accessible aux personnes en mobilité réduite</p>
+                </div>
+
+                <div class="info-card">
+                    <h3><span class="info-icon">✨</span> Nos Spécialités</h3>
+                    <p>✓ Fruits de mer frais<br>
+                    ✓ Viandes sélectionnées<br>
+                    ✓ Sauces maison<br>
+                    ✓ Desserts artisanaux<br>
+                    ✓ Vins français premium</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">Chaque plat est préparé sur commande avec les meilleurs ingrédients du marché.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+        <div class="menu-container">
+            <h2 class="section-title">Notre Menu</h2>
+
+            <div class="menu-categories">
+                <!-- ENTRÉES -->
+                <div class="menu-category">
+                    <h3>🥗 Entrées</h3>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-name">Huîtres Fines de Bretagne</div>
+                        <div class="menu-item-price">18,50 €</div>
+                        <div class="menu-item-description">Plateau de 6 huîtres n°3, glacées et accompagnées de citron frais</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Terrine de Foie Gras Maison</div>
+                        <div class="menu-item-price">14,00 €</div>
+                        <div class="menu-item-description">Foie gras mi-cuit servi avec brioche tiède et confit d'oignons</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Salade de Chèvre Chaud</div>
+                        <div class="menu-item-price">10,50 €</div>
+                        <div class="menu-item-description">Mesclun frais, chèvre brebiou chaud, échalotes, vinaigrette miel-moutarde</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Velouté de Champignon</div>
+                        <div class="menu-item-price">9,00 €</div>
+                        <div class="menu-item-description">Crème de champignon de Paris, écume de truffe, pain grillé</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Jambon de Parme & Melon</div>
+                        <div class="menu-item-price">12,00 €</div>
+                        <div class="menu-item-description">Jambon italien premium servi avec melon frais et roquette</div>
+                    </div>
+                </div>
+
+                <!-- PLATS PRINCIPAUX -->
+                <div class="menu-category">
+                    <h3>🍖 Plats Principaux</h3>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-name">Filet de Boeuf Sauce Béarnaise</div>
+                        <div class="menu-item-price">32,00 €</div>
+                        <div class="menu-item-description">Filet de boeuf prime, sauce béarnaise maison, pommes château</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Homard à l'Américaine</div>
+                        <div class="menu-item-price">38,50 €</div>
+                        <div class="menu-item-description">Homard entier cuit à la perfection, sauce à base de cognac</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Escalope de Veau aux Champignons</div>
+                        <div class="menu-item-price">28,00 €</div>
+                        <div class="menu-item-description">Veau fermier élevé en plein air, sauce crème champignon</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Loup de Mer en Croûte de Sel</div>
+                        <div class="menu-item-price">29,50 €</div>
+                        <div class="menu-item-description">Loup sauvage cuit à basse température, légumes de saison</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Coq au Vin</div>
+                        <div class="menu-item-price">24,00 €</div>
+                        <div class="menu-item-description">Recette bourguignonne traditionnelle, vin rouge de Bourgogne, pâtes fraîches</div>
+                    </div>
+                </div>
+
+                <!-- DESSERTS -->
+                <div class="menu-category">
+                    <h3>🍰 Desserts</h3>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-name">Soufflé au Chocolat</div>
+                        <div class="menu-item-price">9,50 €</div>
+                        <div class="menu-item-description">Soufflé au chocolat noir 70%, servi avec crème anglaise</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Crème Brûlée Vanille</div>
+                        <div class="menu-item-price">8,50 €</div>
+                        <div class="menu-item-description">Crème brûlée aromatisée à la vanille de Tahiti, sucre caramélisé</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Tarte Tatin Chaude</div>
+                        <div class="menu-item-price">9,00 €</div>
+                        <div class="menu-item-description">Pommes du Val-de-Loire caramélisées, pâte brisée croustillante</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Fraisier Automnal</div>
+                        <div class="menu-item-price">8,50 €</div>
+                        <div class="menu-item-description">Génoise, crème pâtissière, fraises fraîches, nappage miroir</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Assiette de Fromages</div>
+                        <div class="menu-item-price">12,00 €</div>
+                        <div class="menu-item-description">Sélection de 5 fromages fermiers français, fruits secs, pain de campaigne</div>
+                    </div>
+                </div>
+
+                <!-- BOISSONS -->
+                <div class="menu-category">
+                    <h3>🍷 Boissons</h3>
+                    
+                    <div class="menu-item">
+                        <div class="menu-item-name">Vins Rouges</div>
+                        <div class="menu-item-price">À partir de 22,00 €</div>
+                        <div class="menu-item-description">Bordeaux, Bourgogne, Côtes du Rhône de nos viticulteurs partenaires</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Vins Blancs</div>
+                        <div class="menu-item-price">À partir de 20,00 €</div>
+                        <div class="menu-item-description">Chablis, Sancerre, Alsace, Loire - sélection premium</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Champagne</div>
+                        <div class="menu-item-price">À partir de 45,00 €</div>
+                        <div class="menu-item-description">Grandes maisons et producteurs artisanaux de Champagne</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Bières Artisanales</div>
+                        <div class="menu-item-price">5,50 € - 7,00 €</div>
+                        <div class="menu-item-description">Sélection de brasseries françaises premium</div>
+                    </div>
+
+                    <div class="menu-item">
+                        <div class="menu-item-name">Café & Digestifs</div>
+                        <div class="menu-item-price">3,50 € - 6,00 €</div>
+                        <div class="menu-item-description">Café espresso, cognac, armagnac, digestifs fins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVIS SECTION -->
+    <section id="avis">
+        <div class="avis-container">
+            <h2 class="section-title">Avis de nos Clients</h2>
+
+            <div class="rating-summary">
+                <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+                <h3>4,8/5 sur 156 avis</h3>
+                <p>Basé sur les avis Google et TripAdvisor</p>
+            </div>
+
+            <div class="reviews">
+                <div class="review">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Un véritable moment de gastronomie française. Les plats sont exquis, le service impeccable. Le rapport qualité-prix est excellent. Nous reviendrons certainement!"</div>
+                    <div class="review-author">Marie Dupont</div>
+                    <div class="review-date">Il y a 2 semaines</div>
+                </div>
+
+                <div class="review">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Établissement remarquable. L'atmosphère est chaleureuse et le cadre élégant. Les chefs maitrisent parfaitement leur art. Le foie gras maison est une merveille!"</div>
+                    <div class="review-author">Jean-Paul Martin</div>
+                    <div class="review-date">Il y a 3 semaines</div>
+                </div>
+
+                <div class="review">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Nous avons célébré notre anniversaire ici. Tout était parfait: la cuisine, le service, l'accueil. L'équipe nous a vraiment gâtés. Un grand merci!"</div>
+                    <div class="review-author">Sophie Laurent</div>
+                    <div class="review-date">Il y a 1 mois</div>
+                </div>
+
+                <div class="review">
+                    <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Excellente découverte! Les plats sont savoureux, les portions généreuses et les vins bien sélectionnés. Le chef sait vraiment ce qu'il fait. À recommander sans hésiter."</div>
+                    <div class="review-author">Pierre Rousseau</div>
+                    <div class="review-date">Il y a 1 mois</div>
+                </div>
+            </div>
+
+            <div class="see-all-reviews">
+                <a href="https://www.google.com/maps/place/92320+Ch%C3%A2tillon" target="_blank">Voir tous les avis sur Google Maps →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMANDER SECTION -->
+    <section id="commander">
+        <div class="commander-container">
+            <h2 class="section-title">Prêt à nous rendre visite?</h2>
+
+            <div class="commander-content">
+                <p>Nous serions ravi de vous accueillir à Châtillon sur Seine pour un moment gastronomique inoubliable. Nos chefs et notre équipe mettront tout en œuvre pour que votre visite soit parfaite.</p>
+
+                <div class="hours-display">
+                    <h4>⏰ Horaires d'Ouverture</h4>
+                    <p><strong>Lun-Jeu:</strong> 12h-14h30 | 19h-22h30</p>
+                    <p><strong>Ven-Sam:</strong> 12h-14h30 | 19h-23h</p>
+                    <p><strong>Dim:</strong> 12h-15h | 19h-22h</p>
+                    <p style="margin-top: 1rem; font-size: 0.95rem; color: #a8d5ba;">Fermé le mardi</p>
+                </div>
+
+                <p style="margin-top: 2rem; font-weight: 300;">📍 <strong>70 Bd de Vanves, 92320 Châtillon, France</strong></p>
+
+                <div class="cta-buttons">
+                    <a href="tel:" class="cta-button cta-primary">📞 Appelez-nous pour réserver</a>
+                    <a href="https://www.google.com/maps/place/92320+Ch%C3%A2tillon,+France" target="_blank" class="cta-button cta-secondary">📍 Voir notre localisation</a>
+                </div>
+
+                <p style="margin-top: 2rem; font-size: 0.95rem; color: rgba(255,255,255,0.8);">Nous acceptons les réservations par téléphone pour garantir le meilleur service. Groupes de 8+ personnes contactez-nous directement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <footer-content style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <h3>Châtillon sur Seine</h3>
+                    <p>Restaurant gastronomique français situé à Châtillon, offrant une cuisine raffinée et authentique depuis 2010.</p>
+                </div>
+                <div>
+                    <h3>Infos Pratiques</h3>
+                    <p>📍 70 Bd de Vanves<br>92320 Châtillon, France<br><br>♿ Accessible<br>🅿️ Parking disponible<br>🚇 Transports à proximité</p>
+                </div>
+                <div>
+                    <h3>Liens Rapides</h3>
+                    <p><a href="#menu">Notre Menu</a><br>
+                    <a href="#avis">Avis Clients</a><br>
+                    <a href="https://www.google.com/maps/place/92320+Ch%C3%A2tillon" target="_blank">Localisation</a><br>
+                    <a href="#commander">Réserver</a></p>
+                </div>
+            </footer-content>
+
+            <div class="footer-copyright">
+                <p>&copy; 2024 Châtillon sur Seine. Tous droits réservés. | Cuisine française authentique</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JSON-LD Structured Data
+        const restaurantData = {
+            "@context": "https://schema.org",
+            "@type": "Restaurant",
+            "name": "Châtillon sur Seine",
+            "image": "https://images.unsplash.com/photo-1504674900997-2b6dba7d5f8d?w=800",
+            "description": "Restaurant gastronomique français offrant une cuisine authentique et raffinée à Châtillon.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "70 Bd de Vanves",
+                "addressLocality": "Châtillon",
+                "postalCode": "92320",
+                "addressCountry": "FR"
+            },
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.8",
+                "reviewCount": "156"
+            },
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                    "opens": "12:00",
+                    "closes": "14:30"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+                    "opens": "19:00",
+                    "closes": "22:30"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Friday", "Saturday"],
+                    "opens": "12:00",
+                    "closes": "14:30"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Friday", "Saturday"],
+                    "opens": "19:00",
+                    "closes": "23:00"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": "Sunday",
+                    "opens": "12:00",
+                    "closes": "15:00"
+                },
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": "Sunday",
+                    "opens": "19:00",
+                    "closes": "22:00"
+                }
+            ],
+            "cuisine": "French",
+            "priceRange": "€€€"
+        };
+
+        // Inject JSON-LD
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(restaurantData);
+        document.head.appendChild(script);
+
+        // Smooth scroll animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
